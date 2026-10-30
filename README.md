@@ -7,7 +7,7 @@
 
 - 🤝 I'm looking for help with ***Learn system design*** and ***How to make a Real product***
 
-<img src="Assets/Frame 1-edited.gif" width="30%" style="max-width: 180px; border-radius: 2px;" alt="GIF animation">
+<img src="Assets/Frame 1-edited.gif" width="100%" style="max-width: 180px; border-radius: 2px;" alt="GIF animation">
 
 - ⚡ ***Fun fact: **I'm not as cold as I look ❄️☃️**.***
 ---
