@@ -1,8 +1,7 @@
+<!-- Banners change with the seasons: .github/workflows/seasonal-banners.yml rewrites the season folder in every banner path. -->
 <div align="center">
 
-# Hi 👋, I'm Nguyen Vu Hoang
-### aka **CosX** ❄️
-
+<img src="Assets/banners/winter/hero.gif" width="80%" alt="Hi, I'm Nguyen Vu Hoang, aka CosX" />
 
 <a href="https://git.io/typing-svg">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=4FC3F7&center=true&vCenter=true&width=520&lines=Mobile+%26+Cross-platform+Developer;Flutter+%7C+Jetpack+Compose;Indie+game+dev+with+Godot+%F0%9F%8E%AE" alt="Typing SVG" />
@@ -16,7 +15,6 @@
 
 <br/>
 
-<!-- Section banners change with the seasons: .github/workflows/seasonal-banners.yml rewrites the season folder below. -->
 <div align="center">
 <img src="Assets/banners/winter/about.gif" width="80%" alt="About Me" />
 

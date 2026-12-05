@@ -1,7 +1,8 @@
-"""Render the animated seasonal section banners used by README.md.
+"""Render the animated seasonal banners used by README.md.
 
 Usage:  python scripts/generate_banners.py
-Output: Assets/banners/<season>/<section>.gif  (4 seasons x 3 sections)
+Output: Assets/banners/<season>/hero.gif            (the name header)
+        Assets/banners/<season>/<section>.gif       (3 section banners)
 
 Every animation is a seamless loop: anything that moves does a whole number
 of cycles over the loop, so the last frame flows straight into the first.
@@ -15,7 +16,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "Assets", "banners")
 
-W, H = 1200, 112          # shown at ~830px wide on GitHub, so it stays sharp
+W = 1200                  # shown at ~830px wide on GitHub, so it stays sharp
+SECTION_H, HERO_H = 112, 200
+H = SECTION_H             # height of the banner being rendered; render() sets it
 FRAMES, MS = 48, 80       # 3.84 s loop
 KEY = (255, 0, 255)       # becomes the transparent colour outside the card
 
@@ -49,6 +52,12 @@ def font(names, size):
 F_TITLE = font(["segoeuib.ttf", "DejaVuSans-Bold.ttf"], 40)
 F_SUB = font(["CascadiaMono.ttf", "consola.ttf", "DejaVuSansMono.ttf"], 17)
 F_TAG = font(["CascadiaMono.ttf", "consola.ttf", "DejaVuSansMono.ttf"], 14)
+F_HERO_NAME = font(["segoeuib.ttf", "DejaVuSans-Bold.ttf"], 64)
+F_HERO_SUB = font(["CascadiaMono.ttf", "consola.ttf", "DejaVuSansMono.ttf"], 19)
+F_HERO_AKA = font(["segoeui.ttf", "DejaVuSans.ttf"], 26)
+F_HERO_ALIAS = font(["segoeuib.ttf", "DejaVuSans-Bold.ttf"], 30)
+
+HERO = {"hello": "// hello world, I'm", "name": "Nguyen Vu Hoang", "alias": "CosX"}
 
 
 def lerp(a, b, t):
@@ -168,34 +177,45 @@ def draw_particles(layer, season, ps, t, pal):
             draw_maple(d, x, y, 8 + 5 * p["size"], ang / 2 + p["ph"] * tau, col + (230,))
 
 
+def emblems():
+    """(cx, cy, radius, side) of each big emblem; side says where its small companions go."""
+    if H == HERO_H:
+        return [(132, H // 2, 50, 1), (W - 132, H // 2, 50, -1)]
+    return [(W - 100, H // 2 - 4, 31, -1)]
+
+
 def draw_icon(img, season, t, pal):
-    """Big glowing seasonal emblem on the right of the card."""
+    """Big glowing seasonal emblems, each with two small companions."""
     tau = 2 * math.pi
-    cx, cy, r = W - 100, H // 2 - 4, 31
     a, b = pal["a"], pal["b"]
     for glow in (True, False):
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
-        if season == "winter":
-            draw_snowflake(d, cx, cy, r, -math.pi / 2 + tau / 6 * t, a, 7 if glow else 3)
-            if not glow:
-                draw_snowflake(d, W - 172, 30, 11, tau / 6 * -t, b, 3)
-                draw_snowflake(d, W - 190, H - 36, 7, tau / 6 * t, lerp(a, b, 0.5), 2)
-        elif season == "spring":
-            s = 1 + 0.05 * math.sin(tau * t)
-            draw_blossom(d, cx, cy, r * 1.15 * s, tau / 5 * t, a, (255, 236, 179))
-            if not glow:
-                draw_blossom(d, W - 172, 30, 12, -tau / 5 * t, lerp(a, (255, 255, 255), 0.4), (255, 236, 179))
-                d.ellipse([W - 196, H - 42, W - 186, H - 32], fill=b)
-        elif season == "summer":
-            pulse = 1 + 0.06 * math.sin(tau * 2 * t)
-            draw_sun(d, cx, cy, r * pulse, tau / 12 * t, (255, 213, 79), b if glow else a)
-        else:
-            sway = 0.22 * math.sin(tau * t)
-            draw_maple(d, cx, cy - 3, r * 1.05, sway, a, 4)
-            if not glow:
-                draw_maple(d, W - 172, 30, 10, -sway * 1.5 + 0.6, (247, 196, 72))
-                draw_maple(d, W - 192, H - 36, 8, sway * 2 - 0.5, b)
+        for cx, cy, r, side in emblems():
+            k = r / 31                                   # companions scale with the emblem
+            p1 = (cx + side * 72 * k, cy - 22 * k)
+            p2 = (cx + side * 90 * k, cy + 24 * k)
+            dirn = -side                                 # mirrored emblems spin the other way
+            if season == "winter":
+                draw_snowflake(d, cx, cy, r, -math.pi / 2 + dirn * tau / 6 * t, a, round((7 if glow else 3) * k))
+                if not glow:
+                    draw_snowflake(d, *p1, 11 * k, dirn * tau / 6 * -t, b, round(3 * k))
+                    draw_snowflake(d, *p2, 7 * k, dirn * tau / 6 * t, lerp(a, b, 0.5), max(2, round(2 * k)))
+            elif season == "spring":
+                sc = 1 + 0.05 * math.sin(tau * t)
+                draw_blossom(d, cx, cy, r * 1.15 * sc, dirn * tau / 5 * t, a, (255, 236, 179))
+                if not glow:
+                    draw_blossom(d, *p1, 12 * k, -dirn * tau / 5 * t, lerp(a, (255, 255, 255), 0.4), (255, 236, 179))
+                    d.ellipse([p2[0] - 5 * k, p2[1] - 5 * k, p2[0] + 5 * k, p2[1] + 5 * k], fill=b)
+            elif season == "summer":
+                pulse = 1 + 0.06 * math.sin(tau * 2 * t)
+                draw_sun(d, cx, cy, r * pulse, dirn * tau / 12 * t, (255, 213, 79), b if glow else a)
+            else:
+                sway = 0.22 * math.sin(tau * t) * dirn
+                draw_maple(d, cx, cy - 3 * k, r * 1.05, sway, a, round(4 * k))
+                if not glow:
+                    draw_maple(d, *p1, 10 * k, -sway * 1.5 + 0.6 * dirn, (247, 196, 72), round(2 * k))
+                    draw_maple(d, *p2, 8 * k, sway * 2 - 0.5 * dirn, b, round(2 * k))
         if glow:
             layer = layer.filter(ImageFilter.GaussianBlur(7))
             for _ in range(2):
@@ -218,12 +238,17 @@ def static_layers(season, title, sub):
     bg = lerp(CARD, a, 0.035)
     base = Image.new("RGBA", (W, H), bg + (255,))
     d = ImageDraw.Draw(base)
-    for x in range(46, W - 30, 22):              # dotted grid, brighter to the right
+    hero = H == HERO_H
+    for x in range(46, W - 30, 22):              # dotted grid, brighter towards the emblems
         for y in range(17, H - 14, 22):
-            c = lerp(bg, a, 0.07 + 0.10 * x / W)
+            glow = abs(x - W / 2) / (W / 2) if hero else x / W
+            c = lerp(bg, a, 0.07 + 0.10 * glow)
             d.ellipse([x - 1.2, y - 1.2, x + 1.2, y + 1.2], fill=c)
     top = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(top)
+    if hero:
+        hero_text(d, pal, bg)
+        return base, top
     for y in range(20, H - 24):                  # gradient accent bar
         d.line([(30, y), (35, y)], fill=lerp(a, b, (y - 20) / (H - 44)))
     for x in range(30, W - 30):                  # fading underline
@@ -236,8 +261,28 @@ def static_layers(season, title, sub):
     return base, top
 
 
+def hero_text(d, pal, bg):
+    """Centred name block: hello line, big name, 'aka CosX', fading underline."""
+    a, b = pal["a"], pal["b"]
+    cx = W / 2
+    d.text((cx, 28), HERO["hello"], font=F_HERO_SUB, fill=a, anchor="mt")
+    d.text((cx, 112), HERO["name"], font=F_HERO_NAME, fill=TEXT, anchor="ms")
+    aka, alias = "aka ", HERO["alias"]
+    wa, wb = d.textlength(aka, font=F_HERO_AKA), d.textlength(alias, font=F_HERO_ALIAS)
+    x0 = cx - (wa + wb) / 2
+    d.text((x0, 152), aka, font=F_HERO_AKA, fill=lerp(TEXT, bg, 0.35), anchor="ls")
+    d.text((x0 + wa, 152), alias, font=F_HERO_ALIAS, fill=a, anchor="ls")
+    half = 300
+    for x in range(int(cx - half), int(cx + half)):     # underline fading out from the centre
+        u = abs(x - cx) / half
+        col = lerp(a, b, u)
+        d.line([(x, 170), (x, 171)], fill=col + (int(255 * (1 - u) ** 1.4),))
+
+
 def render(season, section):
-    title, sub = SECTIONS[section]
+    global H
+    H = HERO_H if section == "hero" else SECTION_H
+    title, sub = SECTIONS.get(section, ("", ""))
     pal = SEASONS[season]
     rng = random.Random(f"{season}-{section}")
     ps = make_particles(season, rng)
@@ -280,6 +325,6 @@ def render(season, section):
 
 if __name__ == "__main__":
     for season in SEASONS:
-        for section in SECTIONS:
+        for section in ["hero", *SECTIONS]:
             p = render(season, section)
             print(f"{os.path.relpath(p, ROOT)}  {os.path.getsize(p) / 1024:.0f} KB")
