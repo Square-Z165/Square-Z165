@@ -11,6 +11,11 @@
 
 <img src="Assets/Frame%201-edited.gif" width="320" alt="CosX cute animation" />
 
+<a href="mailto:<email-thứ-nhất>" target="_blank"><img align="center" src="Assets/icons/gmail-1.svg" alt="Email 1" height="30" width="40" /></a>
+<a href="mailto:<email-thứ-hai>" target="_blank"><img align="center" src="Assets/icons/gmail-2.svg" alt="Email 2" height="30" width="40" /></a>
+<a href="https://instagram.com/<username-instagram>" target="_blank"><img align="center" src="Assets/icons/instagram.svg" alt="Instagram" height="30" width="40" /></a>
+
+
 </div>
 
 <br/>
