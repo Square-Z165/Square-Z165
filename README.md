@@ -28,6 +28,8 @@
 
 ⚡ Fun fact: *I'm not as cold as I look* ❄️☃️
 
+</div>
+
 <br/>
 <div align="center">
 <img src="Assets/banners/winter/stack.gif" width="80%" alt="Tech Stack & Tools" />
@@ -44,11 +46,11 @@
 | 🎮 Game Dev | Godot |
 | 🔧 Workflow | Git |
 
+</div>
+
 <br/>
 <div align="center">
 <img src="Assets/banners/winter/contact.gif" width="80%" alt="Let's Connect" />
-
-<div align="center">
 
 💬 Feel free to reach out, I'm always happy to learn and collaborate!
 
