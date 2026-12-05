@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "Assets", "banners")
 
-W, H = 1200, 166          # shown at ~830px wide on GitHub, so it stays sharp
+W, H = 1200, 112          # shown at ~830px wide on GitHub, so it stays sharp
 FRAMES, MS = 48, 80       # 3.84 s loop
 KEY = (255, 0, 255)       # becomes the transparent colour outside the card
 
@@ -46,9 +46,9 @@ def font(names, size):
     return ImageFont.load_default(size)
 
 
-F_TITLE = font(["segoeuib.ttf", "DejaVuSans-Bold.ttf"], 54)
-F_SUB = font(["CascadiaMono.ttf", "consola.ttf", "DejaVuSansMono.ttf"], 22)
-F_TAG = font(["CascadiaMono.ttf", "consola.ttf", "DejaVuSansMono.ttf"], 17)
+F_TITLE = font(["segoeuib.ttf", "DejaVuSans-Bold.ttf"], 40)
+F_SUB = font(["CascadiaMono.ttf", "consola.ttf", "DejaVuSansMono.ttf"], 17)
+F_TAG = font(["CascadiaMono.ttf", "consola.ttf", "DejaVuSansMono.ttf"], 14)
 
 
 def lerp(a, b, t):
@@ -120,12 +120,12 @@ def draw_sun(d, cx, cy, r, ang, core, ray):
 def make_particles(season, rng):
     ps = []
     if season == "summer":   # fireflies drifting in small loops and blinking
-        for _ in range(26):
+        for _ in range(20):
             ps.append(dict(x=rng.uniform(0.05, 0.8), y=rng.uniform(0.15, 0.85),
-                           amp=rng.uniform(6, 18), m=rng.choice([1, 1, 2]),
+                           amp=rng.uniform(5, 12), m=rng.choice([1, 1, 2]),
                            ph=rng.random(), blink=rng.choice([1, 2, 3]), r=rng.uniform(1.6, 3.4)))
         return ps
-    count = {"winter": 46, "spring": 22, "autumn": 14}[season]
+    count = {"winter": 34, "spring": 16, "autumn": 10}[season]
     for _ in range(count):
         ps.append(dict(x=rng.random(), y=rng.random(), fall=rng.choice([1, 1, 2]),
                        drift=rng.choice([0, 1]) if season != "winter" else 0,
@@ -171,33 +171,33 @@ def draw_particles(layer, season, ps, t, pal):
 def draw_icon(img, season, t, pal):
     """Big glowing seasonal emblem on the right of the card."""
     tau = 2 * math.pi
-    cx, cy, r = W - 115, H // 2 - 6, 46
+    cx, cy, r = W - 100, H // 2 - 4, 31
     a, b = pal["a"], pal["b"]
     for glow in (True, False):
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         if season == "winter":
-            draw_snowflake(d, cx, cy, r, -math.pi / 2 + tau / 6 * t, a, 9 if glow else 4)
+            draw_snowflake(d, cx, cy, r, -math.pi / 2 + tau / 6 * t, a, 7 if glow else 3)
             if not glow:
-                draw_snowflake(d, W - 210, 44, 16, tau / 6 * -t, b, 3)
-                draw_snowflake(d, W - 232, H - 54, 10, tau / 6 * t, lerp(a, b, 0.5), 2)
+                draw_snowflake(d, W - 172, 30, 11, tau / 6 * -t, b, 3)
+                draw_snowflake(d, W - 190, H - 36, 7, tau / 6 * t, lerp(a, b, 0.5), 2)
         elif season == "spring":
             s = 1 + 0.05 * math.sin(tau * t)
             draw_blossom(d, cx, cy, r * 1.15 * s, tau / 5 * t, a, (255, 236, 179))
             if not glow:
-                draw_blossom(d, W - 212, 46, 17, -tau / 5 * t, lerp(a, (255, 255, 255), 0.4), (255, 236, 179))
-                d.ellipse([W - 240, H - 62, W - 226, H - 48], fill=b)
+                draw_blossom(d, W - 172, 30, 12, -tau / 5 * t, lerp(a, (255, 255, 255), 0.4), (255, 236, 179))
+                d.ellipse([W - 196, H - 42, W - 186, H - 32], fill=b)
         elif season == "summer":
             pulse = 1 + 0.06 * math.sin(tau * 2 * t)
             draw_sun(d, cx, cy, r * pulse, tau / 12 * t, (255, 213, 79), b if glow else a)
         else:
             sway = 0.22 * math.sin(tau * t)
-            draw_maple(d, cx, cy - 4, r * 1.05, sway, a, 5)
+            draw_maple(d, cx, cy - 3, r * 1.05, sway, a, 4)
             if not glow:
-                draw_maple(d, W - 214, 46, 15, -sway * 1.5 + 0.6, (247, 196, 72))
-                draw_maple(d, W - 236, H - 54, 11, sway * 2 - 0.5, b)
+                draw_maple(d, W - 172, 30, 10, -sway * 1.5 + 0.6, (247, 196, 72))
+                draw_maple(d, W - 192, H - 36, 8, sway * 2 - 0.5, b)
         if glow:
-            layer = layer.filter(ImageFilter.GaussianBlur(9))
+            layer = layer.filter(ImageFilter.GaussianBlur(7))
             for _ in range(2):
                 img.alpha_composite(layer)
         else:
@@ -208,7 +208,7 @@ def draw_icon(img, season, t, pal):
 
 def card_mask():
     m = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(m).rounded_rectangle([2, 2, W - 3, H - 3], 22, fill=255)
+    ImageDraw.Draw(m).rounded_rectangle([2, 2, W - 3, H - 3], 18, fill=255)
     return m
 
 
@@ -218,21 +218,21 @@ def static_layers(season, title, sub):
     bg = lerp(CARD, a, 0.035)
     base = Image.new("RGBA", (W, H), bg + (255,))
     d = ImageDraw.Draw(base)
-    for x in range(48, W - 30, 24):              # dotted grid, brighter to the right
-        for y in range(22, H - 20, 24):
+    for x in range(46, W - 30, 22):              # dotted grid, brighter to the right
+        for y in range(17, H - 14, 22):
             c = lerp(bg, a, 0.07 + 0.10 * x / W)
             d.ellipse([x - 1.2, y - 1.2, x + 1.2, y + 1.2], fill=c)
     top = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(top)
-    for y in range(30, H - 34):                  # gradient accent bar
-        d.line([(34, y), (40, y)], fill=lerp(a, b, (y - 30) / (H - 64)))
-    for x in range(34, W - 34):                  # fading underline
-        t = (x - 34) / (W - 68)
-        d.line([(x, H - 26), (x, H - 25)], fill=lerp(a, b, t) + (int(255 * (1 - t) ** 1.5),))
-    d.text((66, 32), sub, font=F_SUB, fill=a)
-    d.text((64, 60), title, font=F_TITLE, fill=TEXT)
+    for y in range(20, H - 24):                  # gradient accent bar
+        d.line([(30, y), (35, y)], fill=lerp(a, b, (y - 20) / (H - 44)))
+    for x in range(30, W - 30):                  # fading underline
+        t = (x - 30) / (W - 60)
+        d.line([(x, H - 16), (x, H - 15)], fill=lerp(a, b, t) + (int(255 * (1 - t) ** 1.5),))
+    d.text((56, 16), sub, font=F_SUB, fill=a)
+    d.text((54, 34), title, font=F_TITLE, fill=TEXT)
     tw = d.textlength(pal["tag"], font=F_TAG)
-    d.text((W - 300 - tw, 26), pal["tag"], font=F_TAG, fill=lerp(bg, a, 0.55))
+    d.text((W - 230 - tw, 17), pal["tag"], font=F_TAG, fill=lerp(bg, a, 0.55))
     return base, top
 
 
@@ -244,7 +244,7 @@ def render(season, section):
     base, top = static_layers(season, title, sub)
     mask = card_mask()
     border = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(border).rounded_rectangle([2, 2, W - 3, H - 3], 22,
+    ImageDraw.Draw(border).rounded_rectangle([2, 2, W - 3, H - 3], 18,
                                              outline=lerp((48, 54, 61), pal["a"], 0.25), width=2)
     frames = []
     for f in range(FRAMES):
