@@ -1,15 +1,49 @@
-# Hi 👋, I'm Nguyen Vu Hoang, you can call me CosX 
+<div align="center">
 
-### I am a college student at the University of Transport Ho Chi Minh City 
+# Hi 👋, I'm Nguyen Vu Hoang
+### aka **CosX** ❄️
 
-- 🔭 I'm currently learning software development; I want to work on mobile and cross-platform applications with Flutter and Android (Jetpack Compose).
-- I am also learning how to make games with Godot.
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=4FC3F7&center=true&vCenter=true&width=520&lines=Mobile+%26+Cross-platform+Developer;Flutter+%7C+Jetpack+Compose;Indie+game+dev+with+Godot+%F0%9F%8E%AE" alt="Typing SVG" />
+</a>
 
-- 🤝 I'm looking for help with ***Learn system design*** and ***How to make a Real product***
+🎓 Student at **University of Transport Ho Chi Minh City**
 
-<img src="Assets/Frame 1-edited.gif" width="80%" style="max-width: 180px; border-radius: 2px;" alt="GIF animation">
+<img src="Assets/Frame 1-edited.gif" width="180" alt="CosX animation" />
 
-- ⚡ ***Fun fact: **I'm not as cold as I look ❄️☃️**.***
+</div>
+
 ---
-<h2 align="left">All tools I use:</h2>
-<p align="left"> <a href="https://developer.mozilla.org/en-US/docs/Web/android" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=androidstudio" alt="android" width="40" </a> <a href="https://developer.mozilla.org/en-US/docs/Web/blender" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=blender" alt="blender" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/dart" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=dart" alt="dart" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/dotnet" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=dotnet" alt="dotnet" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/figma" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=figma" alt="figma" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/flutter" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=flutter" alt="flutter" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/git" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=git" alt="git" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/kotlin" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=kotlin" alt="kotlin" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/sqlite" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=sqlite" alt="sqlite" width="40" height="40"/> </a></p>
+
+## 🧑‍💻 About Me
+
+- 🔭 Currently learning **software development**, with a focus on **mobile & cross-platform apps** using **Flutter** and **Android (Jetpack Compose)**
+- 🎮 Exploring **game development** with **Godot**
+- 🤝 Looking for guidance on **System Design** and **building a real product**
+- ⚡ Fun fact: *I'm not as cold as I look* ❄️☃️
+
+---
+
+## 🛠️ Tech Stack & Tools
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,flutter,dart,dotnet,sqlite,git,figma,blender,godot&perline=10" alt="My tech stack" />
+</p>
+
+| Category | Tools |
+|---|---|
+| 📱 Mobile | Kotlin · Jetpack Compose · Android Studio · Flutter · Dart |
+| ⚙️ Backend & Data | .NET · SQLite |
+| 🎨 Design & 3D | Figma · Blender |
+| 🎮 Game Dev | Godot |
+| 🔧 Workflow | Git |
+
+---
+
+<div align="center">
+
+### 💬 Feel free to reach out, I'm always happy to learn and collaborate!
+
+<img src="https://komarev.com/ghpvc/?username=YOUR_GITHUB_USERNAME&color=4FC3F7&style=flat-square&label=Profile+views" alt="Profile views" />
+
+</div>
