@@ -9,7 +9,7 @@
 
 🎓 Student at **University of Transport Ho Chi Minh City**
 
-<img src="Assets/Frame 1-edited.gif" width="180" alt="CosX animation" />
+<img src="Assets/Frame 1-edited.gif" width="400" alt="CosX animation" />
 
 </div>
 
