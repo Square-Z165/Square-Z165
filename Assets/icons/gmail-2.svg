@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 48" width="62" height="48">
+  <title>Gmail 2</title>
+  <g transform="translate(1 12)">
+    <!-- side bars -->
+    <path fill="#4285F4" d="M0 6v24a4 4 0 0 0 4 4h7V12.5L0 4.3z"/>
+    <path fill="#34A853" d="M44 6v24a4 4 0 0 1-4 4h-7V12.5l11-8.2z"/>
+    <!-- the red "M" fold -->
+    <path fill="#EA4335" d="M11 12.5V4.6l11 8.2 11-8.2v7.9L22 20.7z"/>
+    <!-- top corners -->
+    <path fill="#C5221F" d="M0 4.3V6l11 8.2V4.6L7.4 1.9A4.6 4.6 0 0 0 0 4.3z"/>
+    <path fill="#FBBC04" d="M44 4.3V6l-11 8.2V4.6l3.6-2.7A4.6 4.6 0 0 1 44 4.3z"/>
+  </g>
+  <!-- notification badge -->
+  <circle cx="50" cy="12" r="11" fill="#D93025" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="50" y="17.4" text-anchor="middle" fill="#FFFFFF"
+        font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">2</text>
+</svg>
