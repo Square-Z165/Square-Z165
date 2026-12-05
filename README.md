@@ -17,16 +17,20 @@
 <br/>
 
 <!-- Section banners change with the seasons: .github/workflows/seasonal-banners.yml rewrites the season folder below. -->
-<img src="Assets/banners/winter/about.gif" width="100%" alt="About Me" />
+<div align="center">
+<img src="Assets/banners/winter/about.gif" width="80%" alt="About Me" />
 
-- 🔭 Currently learning **software development**, with a focus on **mobile & cross-platform apps** using **Flutter** and **Android (Jetpack Compose)**
-- 🎮 Exploring **game development** with **Godot**
-- 🤝 Looking for guidance on **System Design** and **building a real product**
-- ⚡ Fun fact: *I'm not as cold as I look* ❄️☃️
+🔭 Currently learning **software development**, with a focus on **mobile & cross-platform apps** using **Flutter** and **Android (Jetpack Compose)**
+
+🎮 Exploring **game development** with **Godot**
+
+🤝 Looking for guidance on **System Design** and **building a real product**
+
+⚡ Fun fact: *I'm not as cold as I look* ❄️☃️
 
 <br/>
-
-<img src="Assets/banners/winter/stack.gif" width="100%" alt="Tech Stack & Tools" />
+<div align="center">
+<img src="Assets/banners/winter/stack.gif" width="80%" alt="Tech Stack & Tools" />
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,flutter,dart,dotnet,sqlite,git,figma,blender,godot&perline=10" alt="My tech stack" />
@@ -41,8 +45,8 @@
 | 🔧 Workflow | Git |
 
 <br/>
-
-<img src="Assets/banners/winter/contact.gif" width="100%" alt="Let's Connect" />
+<div align="center">
+<img src="Assets/banners/winter/contact.gif" width="80%" alt="Let's Connect" />
 
 <div align="center">
 
