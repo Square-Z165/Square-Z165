@@ -13,7 +13,7 @@
 
 <a href="mailto:hoangnguyen.160506@gmail.com" target="_blank"><img align="center" src="Assets/icons/gmail-1.svg" alt="Email 1" height="30" width="40" /></a>
 <a href="mailto:nguyenvuhoang618@gmail.com" target="_blank"><img align="center" src="Assets/icons/gmail-2.svg" alt="Email 2" height="30" width="40" /></a>
-<!-- <a href="https://instagram.com/<username-instagram>" target="_blank"><img align="center" src="Assets/icons/instagram.svg" alt="Instagram" height="30" width="40" /></a> -->
+<a href="https://instagram.com/endymion_1605" target="_blank"><img align="center" src="Assets/icons/instagram.svg" alt="Instagram" height="30" width="40" /></a>
 
 
 </div>
