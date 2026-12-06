@@ -1,22 +1,28 @@
 <!-- Banners change with the seasons: .github/workflows/seasonal-banners.yml rewrites the season folder in every banner path. -->
-<div align="center">
+<table width="100%">
+  <tr>
+    <td width="60%" align="center" valign="middle">
 
-<img src="Assets/banners/winter/hero.gif" width="80%" alt="Hi, I'm Nguyen Vu Hoang, aka CosX" />
+<img src="Assets/banners/winter/hero.gif" width="100%" alt="Hi, I'm Nguyen Vu Hoang, aka CosX" />
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=4FC3F7&center=true&vCenter=true&width=520&lines=Mobile+%26+Cross-platform+Developer;Flutter+%7C+Jetpack+Compose;Indie+game+dev+with+Godot+%F0%9F%8E%AE" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=4FC3F7&center=true&vCenter=true&width=440&lines=Mobile+%26+Cross-platform+Developer;Flutter+%7C+Jetpack+Compose;Indie+game+dev+with+Godot+%F0%9F%8E%AE" alt="Typing SVG" />
 </a>
 
 🎓 Student at **University of Transport Ho Chi Minh City**
 
-<img src="Assets/Frame%201-edited.gif" width="320" alt="CosX cute animation" />
+  </td>
+    <td width="40%" align="center" valign="middle">
+
+<img src="Assets/Frame%201-edited.gif" width="100%" alt="Contact me" />
 
 <a href="mailto:hoangnguyen.160506@gmail.com" target="_blank"><img align="center" src="Assets/icons/gmail-1.svg" alt="Email 1" height="30" width="40" /></a>
 <a href="mailto:nguyenvuhoang618@gmail.com" target="_blank"><img align="center" src="Assets/icons/gmail-2.svg" alt="Email 2" height="30" width="40" /></a>
 <a href="https://instagram.com/endymion_1605" target="_blank"><img align="center" src="Assets/icons/instagram.svg" alt="Instagram" height="30" width="40" /></a>
 
-
-</div>
+  </td>
+  </tr>
+</table>
 
 <br/>
 
