@@ -4,7 +4,7 @@ Usage:  python scripts/generate_banners.py                 # every theme
         python scripts/generate_banners.py christmas tet   # only these themes
 Output: Assets/banners/<theme>/hero.gif            (the name header)
         Assets/banners/<theme>/<section>.gif       (3 section banners)
-        Assets/banners/<holiday>/ribbon.gif        (pixel-art greeting ribbon, holidays only)
+        Assets/banners/<theme>/ribbon.gif          (pixel-art greeting ribbon)
 
 Every animation is a seamless loop: anything that moves does a whole number
 of cycles over the loop, so the last frame flows straight into the first.
@@ -34,11 +34,17 @@ SECTIONS = {
     "contact": ("Let's Connect", "// say hi, I'm not that cold"),
 }
 
+# Seasons show an everyday "Have a nice day!" ribbon; "ribbon_a" is the ribbon's own colour
+# (spring pink, summer yellow, autumn orange, winter blue).
 SEASONS = {
-    "spring": {"a": (244, 143, 177), "b": (129, 199, 132), "tag": "spring edition"},
-    "summer": {"a": (255, 183, 77), "b": (255, 112, 67), "tag": "summer edition"},
-    "autumn": {"a": (255, 138, 61), "b": (191, 54, 12), "tag": "autumn edition"},
-    "winter": {"a": (79, 195, 247), "b": (149, 117, 205), "tag": "winter edition"},
+    "spring": {"a": (244, 143, 177), "b": (129, 199, 132), "tag": "spring edition",
+               "ribbon": "Have a nice day!", "ribbon_a": (244, 143, 177)},
+    "summer": {"a": (255, 183, 77), "b": (255, 112, 67), "tag": "summer edition",
+               "ribbon": "Have a nice day!", "ribbon_a": (255, 214, 0)},
+    "autumn": {"a": (255, 138, 61), "b": (191, 54, 12), "tag": "autumn edition",
+               "ribbon": "Have a nice day!", "ribbon_a": (255, 138, 61)},
+    "winter": {"a": (79, 195, 247), "b": (149, 117, 205), "tag": "winter edition",
+               "ribbon": "Have a nice day!", "ribbon_a": (66, 165, 245)},
 }
 
 # Holidays reuse the same layouts with their own colours, particles and emblems.
@@ -554,7 +560,6 @@ if __name__ == "__main__":
         if theme not in THEMES:
             sys.exit(f"unknown theme {theme!r}; pick from {', '.join(THEMES)}")
         paths = [render(theme, section) for section in ["hero", *SECTIONS]]
-        if theme in HOLIDAYS:
-            paths.append(render_ribbon(theme, HOLIDAYS[theme], OUT))
+        paths.append(render_ribbon(theme, THEMES[theme], OUT))
         for p in paths:
             print(f"{os.path.relpath(p, ROOT)}  {os.path.getsize(p) / 1024:.0f} KB")

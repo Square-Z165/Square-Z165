@@ -1,4 +1,4 @@
-"""Pixel-art greeting ribbon with a transparent background, for holidays.
+"""Pixel-art greeting ribbon with a transparent background (holiday greeting or "Have a nice day!").
 
 Drawn on a small grid with no anti-aliasing, then scaled up with
 nearest-neighbour so every "pixel" is a crisp square. GIF transparency is
@@ -48,7 +48,7 @@ def _arch(x0, x1, y, lift, steps=24):
 
 
 def ribbon_frame_base(pal, text):
-    a, b = pal["a"], pal["b"]
+    a, b = pal.get("ribbon_a", pal["a"]), pal["b"]
     band = lerp(a, (255, 255, 255), 0.55)
     tail = lerp(a, (255, 255, 255), 0.3)
     fold = lerp(a, (0, 0, 0), 0.2)
@@ -103,7 +103,7 @@ def render_ribbon(theme, pal, out_dir):
             on = (math.sin(2 * math.pi * (t + ph)) + 1) / 2
             if on < 0.35:
                 continue
-            col = (pal["a"] if i % 2 else pal["b"]) + (255,)
+            col = (pal.get("ribbon_a", pal["a"]) if i % 2 else pal["b"]) + (255,)
             d.point((sx, sy), fill=col)
             if on > 0.7:
                 d.point([(sx - 1, sy), (sx + 1, sy), (sx, sy - 1), (sx, sy + 1)], fill=col)

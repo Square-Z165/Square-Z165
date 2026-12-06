@@ -1,6 +1,7 @@
 <!-- Banners follow the seasons and holidays: .github/workflows/seasonal-banners.yml rewrites the theme folder in every banner path
-     and fills the holiday ribbon below (empty outside holidays). -->
+     and fills the greeting ribbon below (holiday greeting, or "Have a nice day!" in the season colour). -->
 <!-- holiday-ribbon:start -->
+<p align="center"><img src="Assets/banners/winter/ribbon.gif" width="55%" alt="Have a nice day!" /></p>
 <!-- holiday-ribbon:end -->
 <table width="100%">
   <tr>

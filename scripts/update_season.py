@@ -5,7 +5,7 @@ Usage:  python scripts/update_season.py               # theme for today (Vietnam
         python scripts/update_season.py christmas     # force a theme (for testing)
 
 Holidays win over seasons. Each holiday shows its banners for a few days around it,
-plus the pixel greeting ribbon above the header table:
+plus its pixel greeting ribbon above the header table:
 
   newyear      Dec 30 - Jan 3
   tet          23rd of the 12th lunar month - 7th of the 1st lunar month
@@ -15,7 +15,8 @@ plus the pixel greeting ribbon above the header table:
   teachersday  Nov 18 - 21
   christmas    Dec 20 - 27
 
-Otherwise:  spring Mar-May | summer Jun-Aug | autumn Sep-Nov | winter Dec-Feb.
+Otherwise:  spring Mar-May | summer Jun-Aug | autumn Sep-Nov | winter Dec-Feb,
+with a "Have a nice day!" ribbon in the season's colour (pink, yellow, orange, blue).
 Lunar dates use Ho Ngoc Duc's Vietnamese lunar calendar algorithm (UTC+7).
 Prints the theme and whether README.md changed.
 """
@@ -30,7 +31,8 @@ HOLIDAYS = ("christmas", "newyear", "tet", "womensday", "halloween", "midautumn"
 THEMES = SEASONS + HOLIDAYS
 GREETING = {"christmas": "Merry Christmas!", "newyear": "Happy New Year!", "tet": "Chúc Mừng Năm Mới!",
             "womensday": "Happy Women's Day!", "halloween": "Happy Halloween!",
-            "midautumn": "Vui Tết Trung Thu!", "teachersday": "Happy Teachers' Day!"}
+            "midautumn": "Vui Tết Trung Thu!", "teachersday": "Happy Teachers' Day!",
+            **{s: "Have a nice day!" for s in SEASONS}}
 README = Path(__file__).resolve().parent.parent / "README.md"
 RIBBON = re.compile(r"(<!-- holiday-ribbon:start -->\n).*?(<!-- holiday-ribbon:end -->)", re.S)
 TZ = 7.0
@@ -158,10 +160,8 @@ def theme_for(d: date) -> str:
 
 def apply(text: str, theme: str) -> str:
     text = re.sub(r"Assets/banners/(?:%s)/" % "|".join(THEMES), f"Assets/banners/{theme}/", text)
-    ribbon = ""
-    if theme in HOLIDAYS:
-        ribbon = (f'<p align="center"><img src="Assets/banners/{theme}/ribbon.gif" width="55%" '
-                  f'alt="{GREETING[theme]}" /></p>\n')
+    ribbon = (f'<p align="center"><img src="Assets/banners/{theme}/ribbon.gif" width="55%" '
+              f'alt="{GREETING[theme]}" /></p>\n')
     return RIBBON.sub(lambda m: m.group(1) + ribbon + m.group(2), text)
 
 
