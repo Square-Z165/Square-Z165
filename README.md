@@ -1,13 +1,12 @@
 <!-- Banners follow the seasons and holidays: .github/workflows/seasonal-banners.yml rewrites the theme folder in every banner path
      and fills the holiday ribbon below (empty outside holidays). -->
 <!-- holiday-ribbon:start -->
-<p align="center"><img src="Assets/banners/halloween/ribbon.gif" width="55%" alt="Happy Halloween!" /></p>
 <!-- holiday-ribbon:end -->
 <table width="100%">
   <tr>
     <td width="60%" align="center" valign="middle">
 
-<img src="Assets/banners/halloween/hero.gif" width="100%" alt="Hi, I'm Nguyen Vu Hoang, aka CosX" />
+<img src="Assets/banners/winter/hero.gif" width="100%" alt="Hi, I'm Nguyen Vu Hoang, aka CosX" />
 
 <a href="https://git.io/typing-svg">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=4FC3F7&center=true&vCenter=true&width=440&lines=Mobile+%26+Cross-platform+Developer;Flutter+%7C+Jetpack+Compose;Indie+game+dev+with+Godot+%F0%9F%8E%AE" alt="Typing SVG" />
@@ -31,7 +30,7 @@
 <br/>
 
 <div align="center">
-<img src="Assets/banners/halloween/about.gif" width="80%" alt="About Me" />
+<img src="Assets/banners/winter/about.gif" width="80%" alt="About Me" />
 
 🔭 Currently learning **software development**, with a focus on **mobile & cross-platform apps** using **Flutter** and **Android (Jetpack Compose)**
 
@@ -45,7 +44,7 @@
 
 <br/>
 <div align="center">
-<img src="Assets/banners/halloween/stack.gif" width="80%" alt="Tech Stack & Tools" />
+<img src="Assets/banners/winter/stack.gif" width="80%" alt="Tech Stack & Tools" />
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,flutter,dart,dotnet,sqlite,git,figma,blender,godot&perline=10" alt="My tech stack" />
@@ -63,7 +62,7 @@
 
 <br/>
 <div align="center">
-<img src="Assets/banners/halloween/contact.gif" width="80%" alt="Let's Connect" />
+<img src="Assets/banners/winter/contact.gif" width="80%" alt="Let's Connect" />
 
 💬 Feel free to reach out, I'm always happy to learn and collaborate!
 
