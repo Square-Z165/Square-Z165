@@ -160,7 +160,8 @@ def theme_for(d: date) -> str:
 
 def apply(text: str, theme: str) -> str:
     text = re.sub(r"Assets/banners/(?:%s)/" % "|".join(THEMES), f"Assets/banners/{theme}/", text)
-    ribbon = (f'<p align="center"><img src="Assets/banners/{theme}/ribbon.gif" width="55%" '
+    width = "78%" if theme in HOLIDAYS else "55%"     # holiday ribbons have a wider party canvas
+    ribbon = (f'<p align="center"><img src="Assets/banners/{theme}/ribbon.gif" width="{width}" '
               f'alt="{GREETING[theme]}" /></p>\n')
     return RIBBON.sub(lambda m: m.group(1) + ribbon + m.group(2), text)
 

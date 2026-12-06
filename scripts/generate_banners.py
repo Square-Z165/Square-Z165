@@ -560,6 +560,6 @@ if __name__ == "__main__":
         if theme not in THEMES:
             sys.exit(f"unknown theme {theme!r}; pick from {', '.join(THEMES)}")
         paths = [render(theme, section) for section in ["hero", *SECTIONS]]
-        paths.append(render_ribbon(theme, THEMES[theme], OUT))
+        paths.append(render_ribbon(theme, THEMES[theme], OUT, party=theme in HOLIDAYS))
         for p in paths:
             print(f"{os.path.relpath(p, ROOT)}  {os.path.getsize(p) / 1024:.0f} KB")
