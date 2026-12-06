@@ -70,3 +70,7 @@
 <img src="https://komarev.com/ghpvc/?username=SquareZ-165&color=4FC3F7&style=flat-square&label=Profile+views" alt="Profile views" />
 
 </div>
+
+<br/>
+
+<img src="Assets/ducks.gif" width="100%" alt="A parade of ducks" />
