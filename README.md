@@ -1,4 +1,7 @@
-<!-- Banners change with the seasons: .github/workflows/seasonal-banners.yml rewrites the season folder in every banner path. -->
+<!-- Banners follow the seasons and holidays: .github/workflows/seasonal-banners.yml rewrites the theme folder in every banner path
+     and fills the holiday ribbon below (empty outside holidays). -->
+<!-- holiday-ribbon:start -->
+<!-- holiday-ribbon:end -->
 <table width="100%">
   <tr>
     <td width="60%" align="center" valign="middle">

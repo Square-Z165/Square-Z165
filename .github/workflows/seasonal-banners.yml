@@ -1,12 +1,12 @@
-name: Seasonal banners
+name: Seasonal and holiday banners
 
 on:
   schedule:
-    - cron: "0 17 * * *"   # 00:00 Vietnam time (UTC+7) every day; commits only when the season changes
+    - cron: "0 17 * * *"   # 00:00 Vietnam time (UTC+7) every day; commits only when the theme changes
   workflow_dispatch:
     inputs:
       season:
-        description: "Force a season (spring, summer, autumn, winter). Leave empty to use today's month."
+        description: "Theme (spring, summer, autumn, winter, christmas, newyear, tet, womensday, halloween, midautumn, teachersday) or a date YYYY-MM-DD. Leave empty for today."
         required: false
         default: ""
 
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Switch README banners to the current season
+      - name: Switch README banners to today's season or holiday
         env:
           SEASON: ${{ inputs.season }}
         run: python scripts/update_season.py $SEASON
@@ -31,7 +31,7 @@ jobs:
       - name: Commit if README changed
         run: |
           if git diff --quiet README.md; then
-            echo "Banners already match the season."
+            echo "Banners already match today's theme."
             exit 0
           fi
           git config user.name "github-actions[bot]"
