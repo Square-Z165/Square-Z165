@@ -51,19 +51,7 @@
   <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,flutter,dart,dotnet,sqlite,git,figma,blender,godot&perline=10" alt="My tech stack" />
 </p>
 
-### 🗺️ My learning journey
-
-| Tech | Progress | Status | What I'm doing with it |
-|:---|:---:|:---|:---|
-| **Git** | `▰▰▰▰` | 🚀 Daily use | Version control and GitHub Actions ([this README updates itself](.github/workflows/seasonal-banners.yml)) |
-| **Flutter & Dart** | `▰▰▰▱` | 🛠️ Building | Small mobile apps, [native platform channels](https://github.com/Square-Z165/Flutter-Platform-Channels-Get-Batterty-Percent-and-Temperature) |
-| **.NET & C#** | `▰▰▰▱` | 🛠️ Building | Desktop and backend side projects |
-| **Kotlin & Jetpack Compose** | `▰▰▱▱` | 📖 Learning | Native Android UI, [component by component](https://github.com/Square-Z165/JetpackCompose_ComponentsList) |
-| **Godot** | `▰▰▱▱` | 📖 Learning | Prototypes on the way to a first finished game |
-| **SQLite** | `▰▰▱▱` | 📖 Learning | Local storage for apps |
-| **Figma & Blender** | `▰▱▱▱` | 🌱 Exploring | UI mockups and 3D assets |
-
-🎯 **Next up:** System Design and shipping a real product
+<img src="Assets/skills.gif" width="80%" alt="Can build with: Flutter & Dart, .NET & C#, Git. Still learning: Kotlin & Jetpack Compose, Godot, SQLite, Figma & Blender, System Design." />
 
 </div>
 
