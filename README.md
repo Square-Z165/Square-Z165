@@ -61,7 +61,7 @@
 
 💬 Feel free to reach out, I'm always happy to learn and collaborate!
 
-<img src="https://komarev.com/ghpvc/?username=SquareZ-165&color=4FC3F7&style=flat-square&label=Profile+views" alt="Profile views" />
+<!--  <img src="https://komarev.com/ghpvc/?username=SquareZ-165&color=4FC3F7&style=flat-square&label=Profile+views" alt="Profile views" /> -->
 
 </div>
 
